@@ -53,7 +53,15 @@
         <i style="background:#7DBB6A"></i><i style="background:#FBF6EA"></i><i style="background:#D9455F"></i><i style="background:#F6DE7A"></i><i style="background:#E7C58B"></i>
       </div>
       <button id="zu" aria-label="Schliessen">×</button>
-      <img id="w-bild" alt="">
+      <div class="medien-slider">
+        <img id="w-bild" alt="">
+        <video id="w-video" controls autoplay muted loop playsinline hidden></video>
+        <div id="medien-controls" class="medien-controls" hidden>
+          <button id="medien-zurueck" aria-label="Vorheriges Medium">‹</button>
+          <span id="medien-zaehler" aria-live="polite"></span>
+          <button id="medien-weiter" aria-label="Nächstes Medium">›</button>
+        </div>
+      </div>
       <div class="text">
         <h2 id="w-titel"></h2>
         <p id="w-jahr"></p>
