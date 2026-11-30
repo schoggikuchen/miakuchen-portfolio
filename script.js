@@ -11,6 +11,8 @@ const overlay = document.getElementById("overlay");
 const beschriftung = document.getElementById("beschriftung");
 const standard = "Such dir ein Stück aus.";
 let letzterFokus = null;
+let aktiveMedien = [];
+let aktiverIndex = 0;
 
 document.getElementById("name").textContent = PORTFOLIO.name;
 document.getElementById("untertitel").textContent = PORTFOLIO.untertitel;
@@ -94,21 +96,53 @@ for (let i = 0; i < 70; i++) {
 }
 
 /* ---------- Fenster ---------- */
+function zeigeMedium(index) {
+  aktiverIndex = (index + aktiveMedien.length) % aktiveMedien.length;
+  const medium = aktiveMedien[aktiverIndex];
+  const bild = document.getElementById("w-bild");
+  const video = document.getElementById("w-video");
+  const controls = document.getElementById("medien-controls");
+
+  controls.hidden = aktiveMedien.length < 2;
+  document.getElementById("medien-zaehler").textContent = `${aktiverIndex + 1} / ${aktiveMedien.length}`;
+
+  if (medium.typ === "video") {
+    bild.hidden = true;
+    video.hidden = false;
+    video.classList.toggle("video-contain", medium.fit === "contain");
+    video.src = medium.src;
+    video.load();
+    video.play().catch(() => {});
+  } else {
+    video.pause();
+    video.classList.remove("video-contain");
+    video.removeAttribute("src");
+    video.load();
+    video.hidden = true;
+    bild.hidden = false;
+    bild.src = medium.src;
+    bild.alt = medium.alt || document.getElementById("w-titel").textContent;
+  }
+}
 function oeffnen(arbeit, quelle) {
   letzterFokus = quelle;
-  const bild = document.getElementById("w-bild");
-  bild.src = arbeit.bild;
-  bild.alt = arbeit.titel;
+  aktiveMedien = arbeit.medien || (arbeit.video
+    ? [{ typ: "video", src: arbeit.video, fit: arbeit.videoFit }]
+    : [{ typ: "bild", src: arbeit.bild }]);
   document.getElementById("w-titel").textContent = arbeit.titel;
   document.getElementById("w-jahr").textContent = arbeit.jahr || "";
   document.getElementById("w-text").textContent = arbeit.text;
+  zeigeMedium(0);
   overlay.hidden = false;
   document.getElementById("zu").focus();
 }
 function schliessen() {
+  document.getElementById("w-video").pause();
   overlay.hidden = true;
   if (letzterFokus) letzterFokus.focus();
 }
 document.getElementById("zu").addEventListener("click", schliessen);
+document.getElementById("medien-zurueck").addEventListener("click", () => zeigeMedium(aktiverIndex - 1));
+document.getElementById("medien-weiter").addEventListener("click", () => zeigeMedium(aktiverIndex + 1));
 overlay.addEventListener("click", (e) => { if (e.target === overlay) schliessen(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) schliessen(); });
