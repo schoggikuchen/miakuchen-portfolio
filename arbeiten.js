@@ -14,7 +14,10 @@ const ARBEITEN = [
   {
     titel: "IPA Mediamatiker",
     jahr: "2025",
-    bild: "bilder/ipa_teaser2.png",
+    medien: [
+      { typ: "bild", src: "bilder/ipa_teaser2.png" },
+      { typ: "video", src: "bilder/ipa_video.mp4", fit: "contain" },
+    ],
     text: "Im Rahmen meiner individuellen praktischen Arbeit (IPA) entwickelte ich verschiedene Gestaltungselemente für eine Sommersale-Kampagne. Dazu gehörten unter anderem Teaser, Social-Media-Ads und Animationen. Dabei setzte ich meine Ideen gestalterisch um und arbeitete mit verschiedenen Adobe-Programmen, um die unterschiedlichen Werbemittel zu erstellen.",
   },
   {
@@ -32,19 +35,20 @@ const ARBEITEN = [
   {
     titel: "Lemonaide +",
     jahr: "2024",
-    bild: "bilder/beispiel4.svg",
+    video: "bilder/lemonaide.mp4",
     text: "Für das Getränk Lemonaide+ entwickelte ich ein Werbevideo. Dabei setzte ich mich mit der visuellen Präsentation des Produkts auseinander und erarbeitete eine passende Umsetzung. Von der Gestaltung bis zur Animation entstand ein kurzes Video, das die Marke und das Produkt auf kreative Weise in Szene setzt.",
   },
   {
     titel: "DIG OOH Banner",
     jahr: "2026",
-    bild: "bilder/beispiel5.svg",
+    video: "bilder/banner.mov",
+    videoFit: "contain",
     text: "Im Rahmen einer Werbekampagne für Digitec gestaltete und programmierte ich ein HTML5-Banner. Dabei war es meine Aufgabe, die gestalterischen Vorgaben in ein digitales Werbeformat zu übertragen. Neben der visuellen Gestaltung beschäftigte ich mich auch mit der technischen Umsetzung und Animation des Banners.",
   },
   {
     titel: "Logo Animation",
     jahr: "2023",
-    bild: "bilder/beispiel1.svg",
+    video: "bilder/logoanimation.mp4",
     text: "In diesem Projekt entwickelte ich eine persönliche Logo-Animation auf Basis meiner Initialen MK. Dafür gestaltete ich zunächst ein eigenes Logo und erarbeitete anschliessend eine passende Animation. Mit Adobe After Effects setzte ich die einzelnen Elemente in Bewegung und experimentierte mit verschiedenen Animationstechniken und Übergängen. Ziel war es, ein schlichtes, aber einprägsames animiertes Logo zu gestalten, das meine persönliche visuelle Identität widerspiegelt.",
   },
 ];
