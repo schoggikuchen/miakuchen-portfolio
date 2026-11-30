@@ -73,7 +73,18 @@ article {
 .schichten { display: flex; flex-direction: column; }
 .schichten i { display: block; height: 7px; }
 .schichten i:first-child { height: 10px; }
-article img { display: block; width: 100%; max-height: 55vh; object-fit: cover; }
+.medien-slider { background: #fff; }
+article img, article video { display: block; width: 100%; max-height: 55vh; object-fit: cover; }
+article img[hidden], article video[hidden] { display: none; }
+article video.video-contain { object-fit: contain; background: #fff; }
+.medien-controls { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px; }
+.medien-controls[hidden] { display: none; }
+.medien-controls button {
+  width: 34px; height: 34px; border: 1px solid #DCE5E8; border-radius: 50%;
+  background: #FFFDF8; color: var(--tinte); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.medien-controls button:focus-visible { outline: 2px solid var(--tinte); }
+#medien-zaehler { min-width: 3.5ch; font-size: .9rem; color: #55706A; }
 .text { padding: 24px 28px 32px; text-align: left; }
 .text h2 { font-family: Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.9rem; }
 #w-jahr { color: var(--gruen); font-weight: 600; margin: 2px 0 14px; }
